@@ -1,0 +1,26 @@
+/* @import url("https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"); */
+/* POPPINS FONT */
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"); */
+@import url("https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900");
+
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  font-family: "Poppins";
+  z-index: 100;
+  color: #fff;
+  background-color: hsla(0, 0%, 100%, 0);
+}
+
+
+
+.navbar-dark {
+    background: linear-gradient(rgba(116, 28, 1, 0.582), transparent);
+}
+
+.navbar-brand{
+  font-weight: 900;
+}

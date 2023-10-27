@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+*{
+font-family: 'poppins';
+}
+body{
+    background-color: black;
+}
+
+.categories h5{
+    color: #ffffff;
+    text-align: center;
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 1px;
+    margin-top: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f100; 
+    height: 1px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 10px;
+    height: 1px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+  }
+
+  .pc{
+    padding-left:100px;
+    width: 100%;
+  }
