@@ -12,7 +12,7 @@
 ## 👨🏻‍💻 About the project
 
 <h1 align="center">
-	<img alt="Project Screenshots" src="https://github.com/umendra-pardhi/Service-Link-Pro/blob/d9e92c083568075b3d1b43670319d5aa299df9e9/screenshot.jpeg" />
+	<img alt="Project Screenshots" src="https://github.com/umendra-pardhi/Service-Link-Pro/blob/b4af9db00270d05d7c76fa29478be16fb03750df/screenshot.jpeg" />
 </h1>
 
 <p align="center">
@@ -26,11 +26,11 @@ Technologies that I used to develop this app
 
 <b>Frontend:</b>
 
-- [ReactJS](https://nodejs.org/en)
-- [Bootstrap](https://www.typescriptlang.org)
+- [ReactJS](https://react.dev/)
+- [Bootstrap](https://getbootstrap.com/)
 
 <b>Backend:</b>
-- [Firebase](https://github.com/wwayne/react-tooltip)
+- [Firebase](https://firebase.google.com/)
 
 ## 💻 Getting started
 
@@ -56,7 +56,7 @@ $ npm intall
 # Run the web app
 $ npm start
 #Runs the app in the development mode.
-#Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+#Open http://localhost:3000 to view it in your browser.
 ```
 
 ## 🤔 How to contribute
