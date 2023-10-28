@@ -12,7 +12,7 @@
 ## 👨🏻‍💻 About the project
 
 <h1 align="center">
-	<img alt="Project Screenshots" src="https://github.com/umendra-pardhi/Service-Link-Pro/blob/d9e92c083568075b3d1b43670319d5aa299df9e9/Web%20capture_28-10-2023_103454_localhost.jpeg" />
+	<img alt="Project Screenshots" src="https://github.com/umendra-pardhi/Service-Link-Pro/blob/d9e92c083568075b3d1b43670319d5aa299df9e9/screenshot.jpeg" />
 </h1>
 
 <p align="center">
