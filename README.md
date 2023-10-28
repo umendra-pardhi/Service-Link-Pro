@@ -24,12 +24,12 @@
 
 Technologies that I used to develop this app
 
-Frontend
+<b>Frontend:</b>
 
 - [ReactJS](https://nodejs.org/en)
 - [Bootstrap](https://www.typescriptlang.org)
 
-Backend
+<b>Backend:</b>
 - [Firebase](https://github.com/wwayne/react-tooltip)
 
 ## 💻 Getting started
