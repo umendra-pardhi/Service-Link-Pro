@@ -81,6 +81,4 @@ $ git push origin your-feature
 
 After your pull request is merged, you can delete your branch
 
-## 📝 License
 
-This project is under the MIT license. See the [LICENSE](https://github.com/eltonlazzarin/linkedin-clone/blob/master/LICENSE) for more information.
