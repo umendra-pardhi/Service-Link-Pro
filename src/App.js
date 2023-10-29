@@ -7,12 +7,16 @@ import {
 } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
-import { Featuredsp, Home, Popularcat } from "./components/Home";
+import { Featuredsp, Home, Popularcat,Howworks } from "./components/Home";
 import List_sp from "./components/List_sp";
 //import { initializeApp } from "firebase/app";
 import { getDatabase, ref, child, get } from "firebase/database";
 import Carousal from "./components/Carousal";
 import Footer from "./components/Footer";
+import About from './components/About';
+import Contact from './components/Contact';
+import Login from './components/Login';
+
 
 
 function App() {
@@ -33,6 +37,9 @@ const router = createBrowserRouter([
         <Carousal />
         <Popularcat />
         <Home />
+        
+        <Howworks/>
+        <Featuredsp />
         <Footer />
       </>
     ),
@@ -53,15 +60,31 @@ const router = createBrowserRouter([
     element: (
       <>
         <Navbar title="Service Link Pro" />
-        <div className="container text-center  ">
-          <div className="row">
-            <div className="col-6  p-5"></div>
-            <div className="col-6  p-5"></div>
-          </div>
-        </div>
+        <About/>
         <Footer />
       </>
     ),
+  },
+  {
+    path: "contact",
+    element:(
+      <>
+        <Navbar title="Service Link Pro" />
+        <Contact/>
+        <Footer />
+      </>
+    )
+  },
+
+{
+    path: "login",
+    element:(
+      <>
+        <Navbar title="Service Link Pro" />
+        <Login/>
+        <Footer />
+      </>
+    )
   },
 ]);
 

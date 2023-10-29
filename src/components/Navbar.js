@@ -41,7 +41,7 @@ function Navbar(props) {
 
               {/* </li>
         <li  className="nav-item"> */}
-              <button type="button" className="btn btn-outline-secondary">Login</button>
+              <Link to={'/login'}><button type="button" className="btn btn-outline-secondary">Login</button></Link>
 
             </li>
 

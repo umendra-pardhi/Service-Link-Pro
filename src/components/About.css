@@ -1,0 +1,7 @@
+nav{
+    --bs-breadcrumb-divider: ">";
+    color: #fff;
+}
+ol li{
+    color: white;
+}

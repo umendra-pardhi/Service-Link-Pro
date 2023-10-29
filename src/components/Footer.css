@@ -3,7 +3,7 @@ footer {
 }
 
 .footer {
-  background: #121212;
+  background: #0B1324;
 }
 .footer a {
   color: rgb(220, 53, 69);
@@ -66,3 +66,6 @@ color: #fff;
 
 }
 
+.footer .attr{
+  background-color: #1E293B;
+}

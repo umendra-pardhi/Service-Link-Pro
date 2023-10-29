@@ -38,7 +38,7 @@ function Footer() {
                 </div>
 
             </div>
-            <div class="row mt-5 bg-dark pt-3">
+            <div class="row mt-5 attr pt-3">
                 <div class="col-md-12 text-center">
                     <p class="copyright">
                         Copyright &copy;2023 Service Link Pro | Devloped by <a href="https://umendrapardhi.web.app" target="_blank">Umendra Pardhi</a>
