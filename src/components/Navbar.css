@@ -4,7 +4,7 @@
 @import url("https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900");
 
 .navbar {
-  position: sticky;
+  position:sticky;
   top: 0;
   display: flex;
   justify-content: space-around;
@@ -18,9 +18,57 @@
 
 
 .navbar-dark {
-    background: linear-gradient(rgba(116, 28, 1, 0.582), transparent);
+    background: linear-gradient(rgb(6, 0, 29), transparent);
+    background-image: url("../images/bg-particle-strokes.svg");
+    background-size: cover;
+
+    
 }
 
 .navbar-brand{
   font-weight: 900;
 }
+
+
+.user-profile {
+  position: relative;
+  display: inline-block;
+}
+
+.user-profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  display: none;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #000;
+}
+
+.dropdown-menu a:hover {
+  background-color: #eee;
+}
+
+.user-profile:hover .dropdown-menu {
+  display: block;
+}
+
+.all-services-drop:hover .dropdown-menu {
+  display: block;
+}
+
+.user-profile .bi-person-circle{
+  font-size: 25px;
+}
+

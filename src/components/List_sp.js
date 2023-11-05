@@ -1,19 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { getDatabase, ref, get } from 'firebase/database';
+import React, { useState, useEffect } from "react";
+import { useLocation,Link } from "react-router-dom";
+import { getDatabase, ref, get } from "firebase/database";
+import img from "../logo.svg";
+
 
 
 const List_sp = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  const categoryParam = queryParams.get('category');
+  const categoryParam = queryParams.get("category");
 
   const [categoryData, setCategoryData] = useState([]);
   const [dataNotFound, setDataNotFound] = useState(false);
 
   useEffect(() => {
     const database = getDatabase();
-    const dbRef = ref(database, 'service_provider');
+    const dbRef = ref(database, "service_provider");
 
     get(dbRef)
       .then((snapshot) => {
@@ -22,9 +24,13 @@ const List_sp = () => {
           snapshot.forEach((child) => {
             if (child.val().category === categoryParam) {
               data.push({
-                key: child.key,
-                category: child.val().category,
+                key: child.val().uid,
                 name: child.val().name,
+                category: child.val().category,
+                pp: child.val().profile_pic,
+                city: child.val().city,
+                charges: child.val().charges,
+
               });
             }
           });
@@ -46,18 +52,66 @@ const List_sp = () => {
 
   return (
     <div className="container">
+      <div className="row p-2 mt-3 text-center">
+      <p className="text-light">category</p>
+        <h4 className="text-danger">{categoryParam}</h4>
+      </div>
       {dataNotFound ? (
-        <p className='text-center ' style={{color:"#fff" , margin:'150px 0'}}>Data not found for the category: {categoryParam}</p>
+        <p
+          className="text-center "
+          style={{ color: "#fff", margin: "150px 0" }}
+        >
+          Data not found for the category: {categoryParam}
+        </p>
       ) : (
-        <div className="row justify-content-center">
+        <div className="row justify-content-center mt-3">
           {categoryData.map((child) => (
-            <div className="col-4 col-sm-3 col-lg-2 col-xl-2 text-center g-3 card pt-3 ms-2 me-2 bg-info-subtle" key={child.key}>
-              <a href={`?post=${child.key}`}>{child.name}</a>
-              <p>{child.category}</p>
+            <div className="col-lg-3 col-md-6 col-sm-12 ">
+            <div className="mb-4 card shadow f-sp-card border-0 bg-danger">
+              <div className="card-body p-0 pt-3">
+                <div className="text-center ">
+                  <div className="d-flex justify-content-center ">
+                    <div>
+                      <img
+                        src={child.pp}
+                        alt=""
+                        className="rounded-circle rounded avatar-xl mb-3 "
+                        width={150}
+                        height={150}
+                      />
+                    </div>
+                  </div>
+                  <h4 className="mb-0 text-light">{child.name}</h4>
+                  <p className="mb-0 fs-6 text-info">{child.category}</p>
+                </div>
+                <div className="bg-danger-subtle p-3 pt-0 rounded-bottom text-danger">
+                  <div className="d-flex justify-content-between border-bottom border-danger py-2 mt-4">
+                    <span>
+                      <i className="bi bi-geo-alt-fill"></i> {child.city}
+                    </span>
+                    <span className="">
+                      <i className="bi bi-currency-rupee"></i> {child.charges}
+                      /hr
+                    </span>
+                  </div>
+                 
+                  <div className="d-flex justify-content-center pt-2">
+                    <span>
+                    <Link to={"/sp-profile?sp=" + child.key} >  <button className="btn btn-outline-danger">View Profile</button></Link>
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
           ))}
         </div>
       )}
+
+   
+
+      
+
     </div>
   );
 };

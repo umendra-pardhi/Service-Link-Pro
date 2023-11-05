@@ -55,20 +55,28 @@ body{
   
   /* Track */
   ::-webkit-scrollbar-track {
-    background: #f1f1f100; 
+    background: #fff; 
     height: 1px;
+  }
+  .dropdown-menu{
+    margin-bottom:10px;
+  }
+  .dropdown-menu::-webkit-scrollbar-track {
+    background: #fff; 
+    height: 1px;
+    border-radius:0 5px 5px 0;
   }
    
   /* Handle */
   ::-webkit-scrollbar-thumb {
-    background: #888; 
+    background: #d0d0d0; 
     border-radius: 10px;
     height: 1px;
   }
   
   /* Handle on hover */
   ::-webkit-scrollbar-thumb:hover {
-    background: #555; 
+    background: #999; 
   }
 
  .how-works{
@@ -87,16 +95,39 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 background-attachment: fixed;
 background-size: cover;
 
+border-radius: 20px;
+
  }
  .how-works .img-back{
-  width: 80px;
-  height: 80px;
+  width: 95px;
+  height: 95px;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: #ffb600;
+ }
+ .how-works .how-works-no{
+
+  opacity: 0.2;
+  color: #000;
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 80px;
+  position: relative;
+  bottom: -20px;
+  margin-top: -20px;
+  -webkit-text-fill-color: rgba(0, 0, 0, 0);
+  -ms-text-fill-color: rgba(0, 0, 0, 0);
+  -moz-text-fill-color: rgba(0, 0, 0, 0);
+  -o-text-fill-color: rgba(0, 0, 0, 0);
+  -webkit-text-stroke-width: 1px;
+  -ms-text-stroke-width: 1px;
+  -moz-text-stroke-width: 1px;
+  -o-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #fff;
  }
  .how-works .hw-card{
-background-color: #192a4d52;
+background-color: #97000052;
  }
 
  

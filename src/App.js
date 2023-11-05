@@ -16,6 +16,8 @@ import Footer from "./components/Footer";
 import About from './components/About';
 import Contact from './components/Contact';
 import Login from './components/Login';
+import {Signup } from './components/Signup';
+import Profile from "./components/Profile";
 
 
 
@@ -82,6 +84,26 @@ const router = createBrowserRouter([
       <>
         <Navbar title="Service Link Pro" />
         <Login/>
+        <Footer />
+      </>
+    )
+  },
+  {
+    path: "signup",
+    element:(
+      <>
+        <Navbar title="Service Link Pro" />
+        <Signup/>
+        <Footer />
+      </>
+    )
+  },
+  {
+    path: "sp-profile",
+    element:(
+      <>
+        <Navbar title="Service Link Pro" />
+        <Profile/>
         <Footer />
       </>
     )

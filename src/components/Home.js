@@ -8,7 +8,6 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-
 // all categories
 // const Home = () => {
 //   const [categoryData, setCategoryData] = useState([]);
@@ -87,8 +86,6 @@ import "slick-carousel/slick/slick-theme.css";
 //     </>
 //   );
 // };
-
-
 
 // const Home = () => {
 //   const [categoryData, setCategoryData] = useState([]);
@@ -189,17 +186,15 @@ import "slick-carousel/slick/slick-theme.css";
 //   );
 // };
 
-
-
 const Home = () => {
   const [categoryData, setCategoryData] = useState([]);
   const [displayCount, setDisplayCount] = useState(10); // Number of items to display initially
   const [showMore, setShowMore] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const database = getDatabase();
-    const dbRef = ref(database, 'category');
+    const dbRef = ref(database, "category");
 
     get(dbRef)
       .then((snapshot) => {
@@ -214,7 +209,7 @@ const Home = () => {
           });
           setCategoryData(data);
         } else {
-          console.log('No data available');
+          console.log("No data available");
         }
       })
       .catch((error) => {
@@ -250,7 +245,7 @@ const Home = () => {
           <div>
             <form className="d-flex">
               <input
-                className="form-control me-2"
+                className="form-control"
                 type="search"
                 placeholder="Search Services"
                 aria-label="Search"
@@ -267,9 +262,16 @@ const Home = () => {
               className="col-5 col-sm-3 col-lg-2 col-xl-2 text-center g-3 card pt-3 ms-2 me-2 bg-info-subtle sp-category-card"
               key={child.key}
             >
-              <Link to={`sp?category=${child.category_title}`} style={{ textDecoration: 'none', color: 'black' }}>
+              <Link
+                to={`sp?category=${child.category_title}`}
+                style={{ textDecoration: "none", color: "black" }}
+              >
                 <div>
-                  <img src={child.category_image} alt={child.category_title} width={100} />
+                  <img
+                    src={child.category_image}
+                    alt={child.category_title}
+                    width={100}
+                  />
                   <p>{child.category_title}</p>
                 </div>
               </Link>
@@ -290,17 +292,23 @@ const Home = () => {
             )}
           </div>
         )}
+        {filteredCategories.length == 0 && (
+          <>
+            <h2
+              style={{
+                textAlign: "center",
+                marginTop: "4rem",
+                color: "rgb(255,255,255,0.3)",
+              }}
+            >
+              No services found
+            </h2>
+          </>
+        )}
       </div>
-
-      <Modal />
     </>
   );
 };
-
-
-
-
-
 
 // popular categories
 
@@ -443,14 +451,12 @@ const Popularcat = () => {
                 <div className="col-12 col-lg-4 text-center">
                   <div className="d-flex justify-content-center">
                     <div>
-                    
-                  <img
-                    className=""
-                    src={child.category_image}
-                    alt={child.category_title}
-                    width={100}
-                  />
-                    
+                      <img
+                        className=""
+                        src={child.category_image}
+                        alt={child.category_title}
+                        width={100}
+                      />
                     </div>
                   </div>
                 </div>
@@ -463,8 +469,6 @@ const Popularcat = () => {
           </div>
         ))}
       </Slider>
-
-      <Modal />
     </div>
   );
 };
@@ -547,13 +551,13 @@ function Featuredsp() {
   return (
     <div className="f-sp pt-5 pb-5 p-lg-5 p-md-5">
       <h5>-: FEATURED SERVICE PROVIDER :-</h5>
-      <Slider {...settings} className="container-fluid p-0  text-center">
+      <Slider {...settings} className="container-fluid   text-center">
         {fspData.map((child) => (
-          <div className="col-lg-3 col-md-6 col-sm-12">
-            <div className="mb-4 card shadow f-sp-card ">
-              <div className="card-body">
+          <div className="col-lg-3 col-md-6 col-sm-12 ">
+            <div className="mb-4 card shadow f-sp-card border-0 bg-danger">
+              <div className="card-body p-0 pt-3">
                 <div className="text-center ">
-                  <div className="d-flex justify-content-center">
+                  <div className="d-flex justify-content-center ">
                     <div>
                       <img
                         src={child.pp}
@@ -567,22 +571,25 @@ function Featuredsp() {
                   <h4 className="mb-0">{child.name}</h4>
                   <p className="mb-0 fs-6 text-info">{child.category}</p>
                 </div>
-                <div className="d-flex justify-content-between border-bottom py-2 mt-4">
-                  <span>
-                    <i className="bi bi-geo-alt-fill"></i> {child.city}
-                  </span>
-                  <span className="text-white">
-                    <i className="bi bi-currency-rupee"></i> {child.charges}/hr
-                  </span>
-                </div>
-                <div className="d-flex justify-content-between border-bottom py-2">
-                  <span>Rating :</span>
-                  <span className="text-warning">4.6</span>
-                </div>
-                <div className="d-flex justify-content-center pt-2">
-                  <span>
-                    <button className="btn btn-outline-light">Hire Me</button>{" "}
-                  </span>
+                <div className="bg-danger-subtle p-3 pt-0 rounded-bottom text-danger">
+                  <div className="d-flex justify-content-between border-bottom border-danger py-2 mt-4">
+                    <span>
+                      <i className="bi bi-geo-alt-fill"></i> {child.city}
+                    </span>
+                    <span className="">
+                      <i className="bi bi-currency-rupee"></i> {child.charges}
+                      /hr
+                    </span>
+                  </div>
+                  <div className="d-flex justify-content-between border-bottom border-danger py-2">
+                    <span>Rating :</span>
+                    <span className="text-warning">4.6</span>
+                  </div>
+                  <div className="d-flex justify-content-center pt-2">
+                    <span>
+                      <button className="btn btn-outline-danger">View Profile</button>{" "}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -596,20 +603,19 @@ function Featuredsp() {
 function Howworks() {
   return (
     <>
-      <section className="how-works text-light bg-danger p-5 mt-5">
+      <section className="how-works text-light bg-danger p-3 p-lg-5 p-sm-5 m-sm-5 p-md-4 m-md-4 m-lg-5  mt-5 ">
         <div className="container">
           <div className="pb-5 text-center">
-            <h4 className="text-light">-: How ServiceProLink Works :-</h4>
+            <b className="text-dark">STEPS</b>
+            <h5 className="text-light">-: HOW SERVICE PRO LINK WORKS :-</h5>
           </div>
           <div className="row align-items-center justify-content-center ">
             <div className="hw-card col-lg-3 text-center rounded-2 shadow pt-3 pb-3 m-2">
-            <h1 className="text-center text-light-emphasis">
-                  1
-                </h1>
+              <h1 className="text-center text-light-emphasis how-works-no">
+                1
+              </h1>
               <div className="w-100 d-flex justify-content-center ">
-              
                 <div className="img-back rounded-circle bg-dark rounded-circle  avatar-xl mb-3 ">
-                
                   <img
                     src="https://aonetheme.com/service-finder-demo4/wp-content/uploads/2021/12/1.png"
                     alt=""
@@ -625,9 +631,9 @@ function Howworks() {
             </div>
 
             <div className="hw-card col-lg-4 text-center rounded-2 shadow pt-3 pb-3 m-2">
-            <h1 className="text-center text-light-emphasis">
-                  2
-                </h1>
+              <h1 className="text-center text-light-emphasis how-works-no">
+                2
+              </h1>
               <div className="w-100 d-flex justify-content-center ">
                 <div className="img-back rounded-circle bg-dark rounded-circle  avatar-xl mb-3 ">
                   <img
@@ -645,9 +651,9 @@ function Howworks() {
             </div>
 
             <div className="hw-card col-lg-3 text-center rounded-2 shadow pt-3 pb-3 m-2">
-            <h1 className="text-center text-light-emphasis">
-                  3
-                </h1>
+              <h1 className="text-center text-light-emphasis how-works-no">
+                3
+              </h1>
               <div className="w-100 d-flex justify-content-center ">
                 <div className="img-back rounded-circle bg-dark rounded-circle  avatar-xl mb-3 ">
                   <img
@@ -666,50 +672,6 @@ function Howworks() {
           </div>
         </div>
       </section>
-    </>
-  );
-}
-
-function Modal() {
-  return (
-    <>
-      <div id="msignup" className="modal" tabindex="-1">
-        <div className="modal-dialog">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h5 className="modal-title" id="exampleModalLabel">
-                Signup
-              </h5>
-              <button
-                type="button"
-                className="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              >
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div className="modal-body">
-              <form action="">
-                <input type="text" className="p-2" placeholder="name" />
-              </form>
-            </div>
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              >
-                Close
-              </button>
-              <button type="button" className="btn btn-primary">
-                Save changes
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
     </>
   );
 }

@@ -2,8 +2,24 @@ import './Navbar.css';
 import React, { useState, useEffect } from "react";
 import { getDatabase, ref, get } from "firebase/database";
 import { Link } from 'react-router-dom';
+import {getAuth,onAuthStateChanged, signOut } from "firebase/auth";
 
 function Navbar(props) {
+  
+  const auth = getAuth();
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is logged in
+        setUser(user);
+      } else {
+        // No user is logged in
+        setUser(null);
+      }
+    });
+  }, [auth]);
 
   return (
 
@@ -24,7 +40,7 @@ function Navbar(props) {
             <li className="nav-item">
               <Link className="nav-link" to="/contact">Contact Us</Link>
             </li>
-            <li className="nav-item dropdown">
+            <li className="nav-item dropdown all-services-drop">
               <Link className="nav-link dropdown-toggle" to="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 Available Services
               </Link>
@@ -37,11 +53,35 @@ function Navbar(props) {
               </ul>
             </li>
             <li className="nav-item">
-              <button type="button" id='btnsignup' className="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#msignup">SignUp</button>
+            
+            {user ? (
+              // User is logged in, show Logout button
+              <>
+              <div class="user-profile">
+              
+ <Link className='nav-link dropdown-toggle' to='#'>My Profile</Link>
+  <div class="dropdown-menu">
+    <a href="#">Profile</a>
+    <a href="#">Settings</a>
+    <a href="#"><button className='btn btn-danger' onClick={() => signOut(auth)}>Logout</button></a>
+  </div>
+</div>
 
-              {/* </li>
-        <li  className="nav-item"> */}
-              <Link to={'/login'}><button type="button" className="btn btn-outline-secondary">Login</button></Link>
+              
+
+              </>
+            ) : (
+              // User is not logged in, show Sign Up and Login buttons
+              <>
+                <Link to="/signup">
+                  <button type="button" id='btnsignup' className="btn btn-light me-2">Sign Up</button>
+                </Link>
+                <Link to="/login">
+                  <button type="button" className="btn btn-outline-light">Login</button>
+                </Link>
+              </>
+            )}
+            
 
             </li>
 
@@ -53,15 +93,7 @@ function Navbar(props) {
     </nav>
   );
 
-  {
-
-    const myModal = document.getElementById('msignup');
-    const myInput = document.getElementById('btnsignup');
-
-    myModal.addEventListener('shown.bs.modal', () => {
-      myInput.focus()
-    })
-  }
+  
 }
 
 function myMenuFunction() {

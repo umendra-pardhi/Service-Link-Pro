@@ -2,6 +2,27 @@ nav{
     --bs-breadcrumb-divider: ">";
     color: #fff;
 }
+.jumbotron{
+    background: linear-gradient(rgb(6, 0, 29), transparent);
+    background-image: url("../images/bg-c.svg");
+    background-size: cover;
+}
+.breadcrumb-item+.breadcrumb-item::before{
+    color: #07011a;
+}
 ol li{
     color: white;
+}
+
+
+
+.top h1{
+
+    font-weight: 700;
+
+}
+
+.top .breadcrumb .breadcrumb-item,a{
+    color:#00021f;
+    text-decoration: none;
 }
