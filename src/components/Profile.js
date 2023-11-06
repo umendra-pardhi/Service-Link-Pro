@@ -2,6 +2,7 @@ import img from '../logo.svg'
 import React, { useState, useEffect } from "react";
 import { useLocation,Link } from "react-router-dom";
 import { getDatabase, ref, get } from "firebase/database";
+import './Profile.css';
 function Profile(){
 
     const location = useLocation();
@@ -26,6 +27,8 @@ function Profile(){
                   pp: child.val().profile_pic,
                   city: child.val().city,
                   charges: child.val().charges,
+                  description: child.val().description,
+                  location: child.val().location,
   
                 });
               }
@@ -45,89 +48,61 @@ function Profile(){
 
     return(
         <>
- <div className="container text-light">
+ <div className="container text-light flex-column align-items-center justify-content-center vsp-profile mt-5">
       <div className="text-center ">
-        <h1>Profile Info</h1>
+        {/* <h1>Profile Info</h1> */}
       </div>
 
       
 
       {spProfile.map((child) => (
-      <div className="col-lg-3 col-md-6 col-sm-12 ">
-            <div className="mb-4 card shadow f-sp-card border-0 bg-danger">
-              <div className="card-body p-0 pt-3">
-                <div className="text-center ">
-                  <div className="d-flex justify-content-center ">
-                    <div>
-                      <img
-                        src={img}
-                        alt=""
-                        className="rounded-circle rounded avatar-xl mb-3 "
-                        width={150}
-                        height={150}
-                      />
-                    </div>
-                  </div>
-                  <h4 className="mb-0">{child.name}</h4>
-                  <p className="mb-0 fs-6 text-info">{child.category}</p>
-                </div>
-                <div className="bg-danger-subtle p-3 pt-0 rounded-bottom text-danger">
-                  <div className="d-flex justify-content-between border-bottom border-danger py-2 mt-4">
-                    <span>
-                      <i className="bi bi-geo-alt-fill"></i> {child.city}
-                    </span>
-                    <span className="">
-                      <i className="bi bi-currency-rupee"></i> {child.charges}
-                      /hr
-                    </span>
-                  </div>
-                  <div className="d-flex justify-content-between border-bottom border-danger py-2">
-                    <span>Rating :</span>
-                    <span className="text-warning">4.6</span>
-                  </div>
-                  <div className="d-flex justify-content-center pt-2">
-                    <span>
-                      <button className="btn btn-outline-danger">View Profile</button>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="card">
+  <div class="left-container">
+    <img src={child.pp} alt="Profile Image"/>
+    <h2 class="gradienttext">{child.name}</h2>
+    <p>{child.category}</p>
+  </div>
+  <div class="right-container text-start">
+    <h3 class="gradienttext">Profile Details</h3>
+    <table>
+        <tr>
+            <td>Name :</td>
+            <td>{child.name}</td>
+          </tr>
+      <tr>
+        <td>Description:</td>
+        <td>{ child.description}</td>
+      </tr>
+      <tr>
+        <td>Charges :</td>
+        <td>{child.charges}</td>
+      </tr>
+      <tr>
+        <td>Address :</td>
+        <td>{child.location}</td>
+      </tr>
+      <tr>
+        <td>City :</td>
+        <td>{child.city}</td>
+      </tr>
+      
+    </table>
+    <div className='w-100 text-center'>
+      <button className="btn btn-warning ">Hire me</button>
+      </div>
+  </div>
+
+
+
+
+</div>
 
       ))
       }
       
-
-      <div className="profile-info-body">
-        <div className="profile-info-section">
-          <h2>Personal Info</h2>
-          <ul>
-            <li>Name: John Doe</li>
-            <li>Age: 30</li>
-            <li>Location: San Francisco, CA</li>
-          </ul>
-        </div>
-        <div className="profile-info-section">
-          <h2>Professional Info</h2>
-          <ul>
-            <li>Occupation: Software Engineer</li>
-            <li>Company: Google</li>
-            <li>Years of Experience: 5</li>
-          </ul>
-        </div>
-        <div className="profile-info-section">
-          <h2>Contact Info</h2>
-          <ul>
-            <li>Email: john.doe@gmail.com</li>
-            <li>Phone: (123) 456-7890</li>
-            <li>LinkedIn: linkedin.com/in/johndoe</li>
-          </ul>
-        </div>
-      </div>
     </div>
 
-  
+    
 
         </>
     )

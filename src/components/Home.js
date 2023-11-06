@@ -587,7 +587,7 @@ function Featuredsp() {
                   </div>
                   <div className="d-flex justify-content-center pt-2">
                     <span>
-                      <button className="btn btn-outline-danger">View Profile</button>{" "}
+                    <Link to={"/sp-profile?sp=" + child.key} ><button className="btn btn-outline-danger">View Profile</button></Link>
                     </span>
                   </div>
                 </div>
