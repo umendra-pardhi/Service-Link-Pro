@@ -43,9 +43,6 @@ function Profile(){
         });
     }, [sp_key]);
   
-
-
-
     return(
         <>
  <div className="container text-light flex-column align-items-center justify-content-center vsp-profile mt-5">

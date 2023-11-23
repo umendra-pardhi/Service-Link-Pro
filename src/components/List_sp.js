@@ -3,15 +3,18 @@ import { useLocation,Link } from "react-router-dom";
 import { getDatabase, ref, get } from "firebase/database";
 import img from "../logo.svg";
 
-
-
 const List_sp = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const categoryParam = queryParams.get("category");
+  const [categoryP,setCategory]=useState(categoryParam);
 
   const [categoryData, setCategoryData] = useState([]);
   const [dataNotFound, setDataNotFound] = useState(false);
+
+  useEffect(() => {
+    setCategory(categoryParam);
+  }, [categoryP,categoryParam]);
 
   useEffect(() => {
     const database = getDatabase();
@@ -22,7 +25,7 @@ const List_sp = () => {
         if (snapshot.exists()) {
           const data = [];
           snapshot.forEach((child) => {
-            if (child.val().category === categoryParam) {
+            if (child.val().category === categoryP) {
               data.push({
                 key: child.val().uid,
                 name: child.val().name,
@@ -48,7 +51,7 @@ const List_sp = () => {
         console.error(error);
         setDataNotFound(true);
       });
-  }, [categoryParam]);
+  }, [categoryP,categoryParam]);
 
   return (
     <div className="container">

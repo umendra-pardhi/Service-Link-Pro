@@ -140,7 +140,7 @@ const Categories = () => {
 
       {categoryData.map((child) => (
 
-        <li><Link className="dropdown-item" to="#">{child.category_title}</Link></li>
+        <li><Link to={`/sp?category=${child.category_title}`} className="dropdown-item"  >{child.category_title}</Link></li>
 
       ))}
 

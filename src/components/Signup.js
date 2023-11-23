@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { getDatabase, ref, set } from "firebase/database";
 import './login.css';
 import {Link,  useNavigate} from 'react-router-dom';
@@ -17,21 +17,45 @@ const CreateAccount=()=>{
 
   const database = getDatabase();
 const auth = getAuth();
+// createUserWithEmailAndPassword(auth, email, password)
+//   .then((userCredential) => {
+//     // Signed up 
+//     const user = userCredential.user;
+//     console.log(user);
+//     writeUserData(user.uid,name,email,phone,password);
+//     navigate('/');
+//     // ...
+//   })
+//   .catch((error) => {
+//     const errorCode = error.code;
+//     const errorMessage = error.message;
+//     console.log(errorMessage);
+//     // ..
+//   });
+
 createUserWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
-    // Signed up 
+    // Signed in 
     const user = userCredential.user;
-    console.log(user);
     writeUserData(user.uid,name,email,phone,password);
     navigate('/');
-    // ...
+
+    sendEmailVerification(user)
+      .then(() => {
+        // Email verification sent!
+        let msg = 'An email verification link has been sent to ' + user.email;
+        // document.querySelector('.success.email_msg').innerHTML=msg;
+        alert(msg)
+
+        
+      });
   })
   .catch((error) => {
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    console.log(errorMessage);
-    // ..
+    // document.querySelector('.error.reg_error').innerHTML = error.message;
+alert(error.message) 
   });
+
+
 }
 
 
@@ -52,6 +76,10 @@ function writeUserData(userId, name, email, phone,password) {
       <form>
         {/* <img class="mb-4" src={logo} alt="" width="72" height="57"/> */}
         <h1 class="h3 mb-5 fw-normal text-light ">Signup</h1>
+
+        <div className="alertPlaceholder"></div>
+
+        <button type='button' id="liveAlertBtn">Show Alert</button>
         
         <FormInput type="text" id="name" label="name" value={name} onChange={(e) => setName(e.target.value)} />
         <FormInput type="email" id="email"  label="email address"  value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -59,15 +87,12 @@ function writeUserData(userId, name, email, phone,password) {
         <FormInput type="text" id="location"  label="address"/>
         <FormInput type="password" id="password"  label="password" value={password} onChange={(e) => setPassword(e.target.value)} />
         
+        <LocationGetter/>
         <button class="btn btn-primary w-100 py-2" type="button" onClick={CreateAccount}>Sign up</button>
-
-
 
         <p className="text-center text-light mt-3">or </p>
         <GoogleBtn />
       </form>
-
-     
     </main>
 
 
@@ -124,7 +149,7 @@ function LocationGetter() {
           setErrorMessage('');
 
           try {
-            const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${latitude},${longitude}&key=AIzaSyDi-TgEwyH4gp57sFlwDujIX9JtKcT7CXU`);
+            const response = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=21.146633,79.088860&key=AIzaSyDi-TgEwyH4gp57sFlwDujIX9JtKcT7CXU`);
             if (response.ok) {
               const data = await response.json();
               setAddress(data.results[0].formatted_address);
@@ -132,7 +157,7 @@ function LocationGetter() {
               setErrorMessage('Failed to fetch address data.');
             }
           } catch (error) {
-            setErrorMessage('Error fetching address data.');
+            setErrorMessage(`Error fetching address data.`);
           }
         },
         (error) => {
@@ -146,7 +171,7 @@ function LocationGetter() {
 
   return (
     <div>
-      <button onClick={handleGetLocation}>Get My Location</button>
+      <button onClick={handleGetLocation} type='button'>Get My Location</button>
       <p>
         Latitude: {latitude}
         <br />
@@ -158,8 +183,6 @@ function LocationGetter() {
     </div>
   );
 }
-
-
 
 
 

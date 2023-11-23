@@ -20,9 +20,9 @@ function Footer() {
                             <Link to="/contact" >Contact</Link>
                         </p>
                         <ul class="ftco-footer-social p-0">
-                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Twitter"><i class="bi bi-github"></i></a></li>
-                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Facebook"><i class="bi bi-instagram"></i></a></li>
-                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Instagram"><i class="bi bi-facebook"></i></a></li>
+                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Github"><i class="bi bi-github"></i></a></li>
+                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Instagram"><i class="bi bi-instagram"></i></a></li>
+                            <li class="ftco-animate"><a target="blank" href="#" data-toggle="tooltip" data-placement="top" title="Facebook"><i class="bi bi-facebook"></i></a></li>
                         </ul>
                     </div>
                     <div className="col-md-4 text-center ps-5">
